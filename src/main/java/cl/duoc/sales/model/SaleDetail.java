@@ -34,6 +34,12 @@ public class SaleDetail {
     @JoinColumn(name = "sale_id", nullable = false)
     private Sale sale;
 
+    @Column(name = "product_id")
+    private Long productId;
+
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
     @Column(nullable = false)
     private String description;
 

@@ -26,6 +26,8 @@ public class DtoModelMapper {
     public SaleDetailResponse toDetailResponse(SaleDetail detail) {
         return SaleDetailResponse.builder()
                 .id(detail.getId())
+                .productId(detail.getProductId())
+                .imageUrl(detail.getImageUrl())
                 .description(detail.getDescription())
                 .sku(detail.getSku())
                 .quantity(detail.getQuantity())
@@ -73,6 +75,8 @@ public class DtoModelMapper {
 
     public SaleDetail detailFromRequest(SaleDetailRequest req, Sale sale) {
         return SaleDetail.builder()
+                .productId(req.getProductId())
+                .imageUrl(req.getImageUrl())
                 .description(req.getDescription())
                 .sku(req.getSku())
                 .quantity(req.getQuantity())

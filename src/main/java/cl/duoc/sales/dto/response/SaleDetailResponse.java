@@ -22,6 +22,12 @@ public class SaleDetailResponse {
     @Schema(description = "Unique identifier of the sale detail", example = "1")
     private Long id;
 
+    @Schema(description = "Product identifier at checkout time", example = "1")
+    private Long productId;
+
+    @Schema(description = "Product image URL snapshot at checkout time", example = "/img/productos/comida-perro.png")
+    private String imageUrl;
+
     @Schema(description = "Product description", example = "Laptop Pro 15")
     private String description;
 

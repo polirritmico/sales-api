@@ -12,6 +12,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,14 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Schema(description = "Request payload for a specific item detail within a sale creation or update")
 public class SaleDetailRequest {
+
+    @Positive(message = "La id del producto debe ser positiva")
+    @Schema(description = "Product identifier at checkout time", example = "1")
+    private Long productId;
+
+    @Size(max = 500, message = "La URL de imagen no puede superar los 500 caracteres")
+    @Schema(description = "Product image URL snapshot at checkout time", example = "/img/productos/comida-perro.png")
+    private String imageUrl;
 
     @NotBlank(message = "La descripción no debe estar en blanco")
     @Schema(description = "Product description", example = "Laptop Pro 15", requiredMode = RequiredMode.REQUIRED)

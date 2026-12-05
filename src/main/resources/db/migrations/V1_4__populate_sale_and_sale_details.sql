@@ -31,9 +31,9 @@ INSERT INTO `sales` (`id`, `customer_id`, `status_id`, `amount`, `created_at`, `
 -- Dumping data for table `sales_details`
 --
 
-INSERT INTO `sales_details` (`id`, `sale_id`, `description`, `sku`, `quantity`, `unit_price`) VALUES
-(1, 1, 'Foo', '1234', 2, 5000),
-(2, 1, 'Bar', '4321', 1, 4000);
+INSERT INTO `sales_details` (`id`, `sale_id`, `product_id`, `image_url`, `description`, `sku`, `quantity`, `unit_price`) VALUES
+(1, 1, NULL, NULL, 'Foo', '1234', 2, 5000),
+(2, 1, NULL, NULL, 'Bar', '4321', 1, 4000);
 
 -- --------------------------------------------------------
 

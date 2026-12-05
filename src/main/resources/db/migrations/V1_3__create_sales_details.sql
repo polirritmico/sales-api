@@ -30,6 +30,8 @@ SET time_zone = "+00:00";
 CREATE TABLE `sales_details` (
   `id` bigint NOT NULL,
   `sale_id` bigint NOT NULL,
+  `product_id` bigint DEFAULT NULL,
+  `image_url` varchar(500) DEFAULT NULL,
   `description` varchar(255) NOT NULL,
   `sku` varchar(255) NOT NULL,
   `quantity` int NOT NULL,
