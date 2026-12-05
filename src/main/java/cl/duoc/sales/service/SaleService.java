@@ -67,6 +67,15 @@ public class SaleService {
                 .toList();
     }
 
+    public List<SaleResponse> findByCustomerId(Long customerId) {
+        return saleRepo.findByCustomerIdAndDeletedAtIsNull(customerId).stream()
+                .map(sale -> {
+                    List<SaleDetail> details = detailRepo.findBySaleId(sale.getId());
+                    return mapper.toSaleResponse(sale, details);
+                })
+                .toList();
+    }
+
     public SaleResponse saveSale(SaleCreationRequest req) {
         Sale newSale = saleRepo.save(mapper.saleFromCreationRequest(req, getPendingStatus()));
         List<SaleDetail> details = mapper.detailsFromCreationRequest(req, newSale);

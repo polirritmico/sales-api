@@ -31,6 +31,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class SaleController implements SaleApi {
     private final SaleService service;
 
+    @GetMapping("/customer/{customerId}")
+    public ResponseEntity<List<SaleResponse>> findSalesByCustomer(@PathVariable Long customerId) {
+        return ResponseEntity.ok(service.findByCustomerId(customerId));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<SaleResponse> findSale(@PathVariable Long id) {
         return ResponseEntity.ok(service.findById(id));

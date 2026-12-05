@@ -15,6 +15,8 @@ import org.springframework.stereotype.Repository;
 public interface SaleRepository extends JpaRepository<Sale, Long> {
     List<Sale> findAllByDeletedAtIsNull();
 
+    List<Sale> findByCustomerIdAndDeletedAtIsNull(Long customerId);
+
     default List<Sale> findAllActive() {
         return findAllByDeletedAtIsNull();
     }

@@ -27,6 +27,13 @@ public interface SaleApi {
     @ApiResponse(responseCode = "404", description = "Sale not found", content = @Content)
     ResponseEntity<SaleResponse> findSale(@Parameter(description = "ID of the sale") @PathVariable Long id);
 
+    @Operation(
+            summary = "List sales by customer",
+            description = "Retrieves all non-deleted sales associated with a customer identifier.")
+    @ApiResponse(responseCode = "200", description = "Successful operation")
+    ResponseEntity<List<SaleResponse>> findSalesByCustomer(
+            @Parameter(description = "Customer identifier") @PathVariable Long customerId);
+
     @Operation(summary = "List all sales", description = "Retrieves a full list of all recorded sales in the system.")
     @ApiResponse(responseCode = "200", description = "Successful operation")
     ResponseEntity<List<SaleResponse>> findAllSales();
