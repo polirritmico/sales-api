@@ -68,7 +68,7 @@ public class SaleService {
     }
 
     public List<SaleResponse> findByCustomerId(Long customerId) {
-        return saleRepo.findByCustomerIdAndDeletedAtIsNull(customerId).stream()
+        return saleRepo.findByCustomerIdAndDeletedAtIsNullOrderByIdDesc(customerId).stream()
                 .map(sale -> {
                     List<SaleDetail> details = detailRepo.findBySaleId(sale.getId());
                     return mapper.toSaleResponse(sale, details);
